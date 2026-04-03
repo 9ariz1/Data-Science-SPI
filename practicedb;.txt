@@ -1,0 +1,178 @@
+create database practicedb;
+
+
+
+
+create table userinfo(
+	first_name varchar(30),
+    last_name varchar(30),
+    contactno varchar(15) PRIMARY KEY,
+    email varchar(50)
+);
+
+
+
+insert into userinfo values
+	('Brijesh','Misra','Male','9453318798','brijesh@gmail.com'),
+    ('Rajat','Verma','Male','9936652039','rajat@gmail.com'),
+    ('Nisha','Singh','Female','9559763249','nisha@gmail.com'),
+    ('Priya','Singh','Female','7753001621','priya@gmail.com');
+
+
+
+
+
+select * from userinfo;
+
+
+select first_name , last_name , email from userinfo;
+
+
+select * from userinfo where contactno='9453318798';
+
+
+select * from userinfo where gender='Male';
+
+
+select count(*)"Total Female" from userinfo WHERE  gender='Female';
+
+
+update userinfo set email ='brijesh.225409@gmail.com' where contactno='9453318798';
+
+
+delete from userinfo where contactno='7753006121';
+
+
+
+truncate table userinfo;
+
+
+
+drop table userinfo;
+
+
+
+create table country (
+	countryid int PRIMARY key AUTO_INCREMENT,
+    countryname varchar(100)
+);
+
+
+
+create table state (
+	stateid int PRIMARY key AUTO_INCREMENT,
+    statename varchar(100),
+    countryid int, 
+    FOREIGN key(countryid) REFERENCES country (countryid)
+);
+
+
+
+
+
+create table city (
+	cityid int PRIMARY key AUTO_INCREMENT,
+    cityname varchar(100),
+    stateid int, 
+    FOREIGN key(stateid) REFERENCES country (stateid)
+);
+
+
+
+
+
+
+CREATE table login_info (
+	user_id int PRIMARY KEY,
+    passwd varchar(10) NOT null
+);
+
+
+
+alter table login_info add column Hints_ques varchar(30);
+
+select * from login_info;
+
+
+alter table login_info drop column Hints_ques;
+
+
+alter table login_info modify passwd varchar(15);
+
+
+create table employees(
+	empid int PRIMARY KEY,
+    empname varchar(20) 
+);
+
+
+
+
+create table product(
+	pid int PRIMARY KEY,
+    product varchar(20) ,
+    empid int,
+    FOREIGN KEY(empid) REFERENCES employees(empid)
+);
+
+
+
+
+
+insert into employees VALUES 
+	(1001,'Karan'),
+    (1002,'Shikhar'),
+    (1003,'Rajan'),
+    (1004,'Priya');
+
+
+
+
+insert into product VALUES 
+	(1,'Table',1001),
+    (2,'Chair',1002),
+    (3,'Printer',1003),
+    (4,'Project',Null);
+    
+
+
+
+select employees.empname, product.product from employees,product where employees.empid=product.empid;
+
+
+
+select employees.empname, product.product from employees LEFT JOIN product on employees.empid=product.empid;
+
+
+
+select employees.empname, product.product from employees RIGHT JOIN product on employees.empid=product.empid;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,107 @@
+## SQL Session dated 03-02-2026
+
+**------------------------------------------------------------------------**
+
+
+
+Use of create command to create a new database :- 
+
+
+
+|**syntax** :- create database <database\_name>;|
+|-|
+
+
+
+E.g. -> create database dsdb2;
+
+
+
+
+
+Use of create command to create a table :- 
+
+|**Syntax :- create table <table\_name>(**<br />**<column1 name> <column1's data type>,**<br />**<column2 name> <column1's data type>**<br />**);**|
+|-|
+
+
+
+e.g. 
+
+
+
+create table Employee(
+
+&nbsp;	emp\_id int primary key,
+
+&nbsp;	emp\_name varchar(50),
+
+&nbsp;	emp\_salary int
+
+);
+
+
+
+
+
+**Primary Key :-**  Primary is a field in a table, which is used to identify each record uniquely . It is atomic and not null.
+
+
+
+Use of insert command to insert record into table:-
+
+|Syntax : insert into <table\_name> values(<value1>, <value2>, <value3>);|
+|-|
+
+
+
+e.g. insert into Employee values (1,'MO Ariz',87657);
+
+
+
+
+
+Insert multiple records:-
+
+
+
+insert into values (
+
+(2,'Mohit',55000),
+
+(3,'Rchit',50000)
+
+);
+
+
+
+
+
+
+
+
+
+Use of select command to select record from table:-
+
+
+
+i.) Use of select command to select all rows along with columns.
+
+
+
+select \* from Employee;
+
+
+
+ii.) Use of command to select all row along with specific columns. 
+
+
+
+select Emp\_Id , Emp\_name from Employee;
+
+
+
+
+
+
+
